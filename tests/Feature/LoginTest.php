@@ -140,4 +140,21 @@ class LoginTest extends TestCase
         // Verifica se o token foi salvo corretamente no MongoDB.
         $this->assertEquals($token, $user->accessToken);
     }
+
+
+    
+    public function test_login_com_usuario_nao_cadastrado_retorna_erro_401(): void
+    {
+        $response = $this->postJson('/api/login', [
+            'email' => 'usuario.inexistente@exemplo.com',
+            'password' => '123456',
+        ]);
+
+        $response->assertStatus(401);
+
+        $response->assertJson([
+            'error' => 'Unauthorized',
+        ]);
+    }
+
 }
