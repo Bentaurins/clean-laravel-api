@@ -37,12 +37,19 @@ return [
     |
     */
 
+
     'guards' => [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'api' => [
+            'driver' => 'session',
+            'provider' => 'mongo_users',
+        ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------
@@ -61,17 +68,19 @@ return [
     |
     */
 
+
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'mongo_users' => [
+            'driver' => 'mongodb-custom',
+            'model' => User::class,
+        ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------

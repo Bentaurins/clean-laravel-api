@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
+use App\Domain\Contract\UserInterface;
 use MongoDB\Laravel\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements UserInterface
 {
     use Notifiable;
 
@@ -24,4 +25,21 @@ class User extends Authenticatable
         'password',
         'accessToken',
     ];
+
+    public function getId(): ?string
+    {
+        $id = $this->getKey();
+
+        return $id === null ? null : (string) $id;
+    }
+
+    public function getEmail(): string
+    {
+        return (string) $this->email;
+    }
+
+    public function getPassword(): string
+    {
+        return (string) $this->getAuthPassword();
+    }
 }
